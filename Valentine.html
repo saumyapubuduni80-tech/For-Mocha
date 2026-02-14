@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mocha 🤎</title>
+
+<!-- Romantic Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    background: #111;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255,0,0,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+h1 { 
+    color: #ff4d4d; 
+    font-size: 3em;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+#no {
+    background-color: #555;
+    color: white;
+}
+
+#yes:hover { 
+    transform: scale(1.1); 
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -30px;
+    color: red;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+/* Fall animation with rotation */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Firework hearts */
+.firework {
+    position: fixed;
+    color: red;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Romantic popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255,0,0,0.5);
+    z-index: 5;
+    transition: 0.4s ease;
+    font-family: 'Great Vibes', cursive;
+}
+
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.popup h2 {
+    color: #ff4d4d;
+    font-size: 2.5em;
+}
+
+/* Heart sizes */
+.heart-small { font-size: 12px; }
+.heart-medium { font-size: 20px; }
+.heart-large { font-size: 30px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <button id="yes" onclick="sayYes()">Yes ❤️</button>
+    <button id="no" onmouseover="moveButton()">No 🙈</button>
+</div>
+
+<div class="popup" id="lovePopup">
+    <h2>I love you forever, my Mocha! 🤎❤️</h2>
+</div>
+
+<!-- MUSIC FILE -->
+<audio id="loveSong" src="Thousands Years.mp3" preload="auto"></audio>
+
+<script>
+// Play music and show popup when Yes is clicked
+function sayYes() {
+    const song = document.getElementById("loveSong");
+    song.play(); // Simply play the song, no alert needed
+
+    // Show popup
+    const popup = document.getElementById("lovePopup");
+    popup.classList.add("show");
+
+    // Firework hearts
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("firework");
+        heart.innerHTML = "❤️";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * 600 + "px";
+        const y = (Math.random() - 0.5) * 600 + "px";
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        const sizes = ["16px", "24px", "32px", "40px"];
+        heart.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)];
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+// Move No button randomly
+function moveButton() {
+    const button = document.getElementById("no");
+    button.style.position = "absolute";
+    button.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    button.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+// Heart rain
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const sizes = ["heart-small", "heart-medium", "heart-large"];
+    heart.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+// Create hearts continuously
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
